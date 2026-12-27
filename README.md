@@ -8,16 +8,25 @@ A Fusion 360 add-in for documentation and assembly-manual workflows: a one-click
 
 ## Install
 
-**macOS**
-```
-cd ~/Library/Application\ Support/Autodesk/Autodesk\ Fusion\ 360/API/AddIns/
-git clone https://github.com/erikbuild/FusionDocumentationToolkit.git
-```
+1. [Download FusionDocumentationToolkit-1.0.0.zip](https://github.com/erikbuild/FusionDocumentationToolkit/releases/download/v1.0.0/FusionDocumentationToolkit-1.0.0.zip) and unzip it.
+2. Copy the `erikbuild-FusionDocumentationToolkit` folder from it into Fusion's add-ins folder. Copy the folder itself, not just the files in it.
 
-**Windows**
-Clone or download the repo into `%AppData%\Autodesk\Autodesk Fusion 360\API\AddIns\`.
+   | OS | Add-ins folder |
+   |---|---|
+   | macOS | `~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns/` |
+   | Windows | `%AppData%\Autodesk\Autodesk Fusion 360\API\AddIns\` |
 
-Then in Fusion: **Utilities → Add-Ins** (or `Shift+S`), find **FusionDocumentationToolkit**, click **Run**. Three buttons land on a new **DOCUMENTATION** panel in the Solid workspace.
+   The add-in should work on Windows, but this version has only been tested on macOS.
+
+3. In Fusion, open **Utilities → Add-Ins** or press `Shift+S`. Find **erikbuild-FusionDocumentationToolkit** in the list and turn on its **Run** switch. **Run on Startup** is already ticked, so the add-in starts with Fusion from then on.
+
+Six buttons land on a new **DOCUMENTATION** panel on the **Solid** tab.
+
+To run the add-in from a clone instead, give the clone's folder the add-in's name and link it with the **+** button in **Utilities → Add-Ins**:
+
+```
+git clone https://github.com/erikbuild/FusionDocumentationToolkit.git erikbuild-FusionDocumentationToolkit
+```
 
 ## Assign a hotkey to Capture Image
 

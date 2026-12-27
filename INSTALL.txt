@@ -1,0 +1,43 @@
+Fusion Documentation Toolkit
+============================
+
+This add-in helps with assembly manuals. It switches the view to a drawing-like
+style, saves numbered pictures of it, and lifts fasteners out of their holes.
+
+
+To install it
+-------------
+
+1. Copy the erikbuild-FusionDocumentationToolkit folder from this download into
+   Fusion's add-ins folder. Copy the folder itself, not just the files in it.
+
+   macOS:    ~/Library/Application Support/Autodesk/Autodesk Fusion 360/API/AddIns/
+             In the Finder, choose Go > Go to Folder and paste that path.
+
+   Windows:  %AppData%\Autodesk\Autodesk Fusion 360\API\AddIns\
+             Paste that path into the address bar of File Explorer.
+             The add-in should work on Windows, but this version has only been
+             tested on macOS.
+
+2. In Fusion, press Shift+S, or click Add-Ins on the Utilities tab. The Scripts
+   and Add-Ins window opens.
+
+3. Find erikbuild-FusionDocumentationToolkit in the list and turn on its Run
+   switch. Run on Startup is already ticked, so the add-in starts with Fusion
+   from then on.
+
+Six buttons are now in a panel of their own, DOCUMENTATION, on the Solid tab.
+
+
+To remove it
+------------
+
+Turn off its Run switch and delete the erikbuild-FusionDocumentationToolkit
+folder from the add-ins folder.
+
+
+How to use it, and how to take pictures with a key:
+https://github.com/erikbuild/FusionDocumentationToolkit
+
+Copyright (c) 2025 Erik Reynolds. Licensed under the MIT License with Commons
+Clause. See the LICENSE file.
