@@ -8,7 +8,7 @@ A Fusion 360 add-in for documentation and assembly-manual workflows: a one-click
 
 ## Install
 
-1. [Download FusionDocumentationToolkit-1.0.0.zip](https://github.com/erikbuild/FusionDocumentationToolkit/releases/download/v1.0.0/FusionDocumentationToolkit-1.0.0.zip) and unzip it.
+1. [Download FusionDocumentationToolkit-1.0.1.zip](https://github.com/erikbuild/FusionDocumentationToolkit/releases/download/v1.0.1/FusionDocumentationToolkit-1.0.1.zip) and unzip it.
 2. Copy the `erikbuild-FusionDocumentationToolkit` folder from it into Fusion's add-ins folder. Copy the folder itself, not just the files in it.
 
    | OS | Add-ins folder |
