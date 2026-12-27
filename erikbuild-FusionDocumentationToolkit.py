@@ -108,6 +108,23 @@ def remove_leftover_pin(panel_id, cmd_def):
         control.deleteMe()
 
 
+def unpinned_marker(cmd_id):
+    """The file that exists while the user has this button unpinned."""
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), cmd_id + '.unpinned')
+
+
+def remember_pin(control):
+    """Keeps for the next start whether the user has the button pinned, if this folder can be written."""
+    marker = unpinned_marker(control.id)
+    try:
+        if control.isPromoted:
+            os.remove(marker)
+        else:
+            open(marker, 'w').close()
+    except OSError:
+        pass
+
+
 def register_command(panel, cmd_id, name, description, resource_dir, created_handler):
     """Create or refresh a button command, attach the supplied CommandCreated
     handler, and place a control on the given panel. Returns the CommandDefinition
@@ -125,7 +142,7 @@ def register_command(panel, cmd_id, name, description, resource_dir, created_han
         if not existing_ctrl:
             ctrl = panel.controls.addCommand(cmd_def)
             ctrl.isPromotedByDefault = True
-            ctrl.isPromoted = True
+            ctrl.isPromoted = not os.path.exists(unpinned_marker(cmd_id))
         if panel.id != PANEL_ID:
             remove_leftover_pin(PANEL_ID, cmd_def)
     return cmd_def
@@ -495,6 +512,12 @@ def stop(context):
         cmd_ids = (CMD_ID, CAPTURE_CMD_ID, CONFIGURE_CAPTURE_CMD_ID,
                    explode.EXPLODE_CMD_ID, explode.RESTORE_CMD_ID,
                    explode.FLIP_CMD_ID)
+        panel = _ui.allToolbarPanels.itemById(_active_panel_id) if _active_panel_id else None
+        if panel:
+            for cid in cmd_ids:
+                ctrl = panel.controls.itemById(cid)
+                if ctrl:
+                    remember_pin(ctrl)
         purge_stale_controls(cmd_ids)
 
         if _custom_panel_id:

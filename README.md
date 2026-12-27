@@ -64,6 +64,8 @@ All settings live in `config.json` next to the source. Edit and re-run the add-i
 
 The bundled `voron` preset matches the Voron Design Team's recommended assembly-manual settings: Photobooth environment, wireframe with visible edges only, ambient occlusion on, ground plane / shadow / reflection off, orthographic camera. One setting the API can't script is **Hidden Edge Dimming** — set it to 0% once in Fusion's Preferences and leave it.
 
+If you unpin one of the buttons in the toolbar, it stays unpinned when Fusion restarts. An update may pin it again.
+
 ## License
 
 [MIT + Commons Clause](LICENSE) — © Erik Reynolds ([@erikbuild](https://github.com/erikbuild))
