@@ -98,6 +98,16 @@ def purge_stale_controls(cmd_ids):
                 pass
 
 
+def remove_leftover_pin(panel_id, cmd_def):
+    """Unpins the command in a panel that doesn't hold its button. Fusion remembers the pins of each panel, and would
+    show the button there as well."""
+    panel = _ui.allToolbarPanels.itemById(panel_id)
+    if panel:
+        control = panel.controls.itemById(cmd_def.id) or panel.controls.addCommand(cmd_def)
+        control.isPromoted = False
+        control.deleteMe()
+
+
 def register_command(panel, cmd_id, name, description, resource_dir, created_handler):
     """Create or refresh a button command, attach the supplied CommandCreated
     handler, and place a control on the given panel. Returns the CommandDefinition
@@ -116,6 +126,8 @@ def register_command(panel, cmd_id, name, description, resource_dir, created_han
             ctrl = panel.controls.addCommand(cmd_def)
             ctrl.isPromotedByDefault = True
             ctrl.isPromoted = True
+        if panel.id != PANEL_ID:
+            remove_leftover_pin(PANEL_ID, cmd_def)
     return cmd_def
 
 
