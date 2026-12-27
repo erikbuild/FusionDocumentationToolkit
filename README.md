@@ -53,7 +53,7 @@ Repeat for **Configure Capture** if you want a separate shortcut for the setting
 
 ## Configuration
 
-All settings live in `config.json` next to the source. Edit and re-run the add-in to apply. Notable keys:
+All settings live in `config.json` next to the source. Edit and re-run the add-in to apply. An update replaces that file, so keep a copy of your own presets and settings. Notable keys:
 
 - `capture.default_dpi` — DPI metadata for saved files (default `300`).
 - `capture.default_width` / `default_height` — pixel size, 108–4000.
